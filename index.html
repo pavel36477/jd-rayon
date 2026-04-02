@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ЖД Район</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 6em;
+            margin: 0;
+            animation: blink 1s infinite;
+        }
+
+        p {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1.2em;
+            opacity: 0.7;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ffa500;
+        }
+
+        form {
+            display: none;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+
+        input {
+            margin: 5px 0;
+            padding: 10px;
+            font-size: 1em;
+            border-radius: 5px;
+            border: none;
+        }
+
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.2; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ЖД Район</h1>
+    <button id="enterBtn">Войти в район</button>
+
+    <form id="registrationForm">
+        <input type="text" id="nickname" placeholder="Погоняло">
+        <input type="text" id="district" placeholder="Район">
+        <button type="button" id="submitBtn">Зарегистрироваться</button>
+    </form>
+
+    <p>создатель жека бургер</p>
+
+    <script>
+        const enterBtn = document.getElementById('enterBtn');
+        const form = document.getElementById('registrationForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        enterBtn.addEventListener('click', () => {
+            enterBtn.style.display = 'none';
+            form.style.display = 'flex';
+        });
+
+        submitBtn.addEventListener('click', () => {
+            const nickname = document.getElementById('nickname').value || 'Неизвестный';
+            const district = document.getElementById('district').value || 'Район';
+            alert(`Добро пожаловать, ${nickname} из ${district}!`);
+            form.style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>
